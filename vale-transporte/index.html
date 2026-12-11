@@ -61,7 +61,7 @@
   .erro-campo { color: var(--danger); font-size: 13px; }
   .erro-campo:empty { display: none; }
   .grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-  .c1 { grid-column: span 1; } .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; }
+  .c1 { grid-column: span 1; } .c6 { grid-column: span 6; } .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; }
   @media (max-width: 560px) { .c2, .c3, .c4 { grid-column: span 6; } .cartao { padding: 20px 16px; } .theme-toggle-fixed { right: 16px; } }
 
   .secao { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 22px; }
@@ -83,6 +83,7 @@
   @media (max-width: 480px) { .opcoes { grid-template-columns: 1fr; } }
   .enviar { width: 100%; padding: 12px 16px; margin-top: 8px; }
 
+  .decl-txt { font-size: 14px; margin-bottom: 10px; }
   .marcar { display: flex; flex-direction: row; align-items: flex-start; justify-content: flex-start; text-align: left; gap: 8px; width: 100%; font-size: 14px; cursor: pointer; margin-bottom: 10px; }
   .marcar input { width: 16px; height: 16px; min-width: 16px; flex: 0 0 auto; margin-top: 3px; padding: 0; }
   .marcar span { flex: 1 1 auto; text-align: left; }
@@ -163,8 +164,7 @@
       <div class="secao">
         <h2>Identificação</h2>
         <div class="grade">
-          <div class="campo c4"><label class="rotulo" for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="nome" maxlength="120" autocomplete="name" /><div class="erro-campo" id="erro-nome"></div></div>
-          <div class="campo c2"><label class="rotulo" for="local">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="local" maxlength="60" placeholder="Ex.: Volta Redonda" /><div class="erro-campo" id="erro-local"></div></div>
+          <div class="campo c6"><label class="rotulo" for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="nome" maxlength="120" autocomplete="name" /><div class="erro-campo" id="erro-nome"></div></div>
         </div>
         <p class="dica" id="data-linha"></p>
       </div>
@@ -206,8 +206,6 @@
           <input class="foto-input" type="file" accept="image/*" id="arq-comprovante" tabindex="-1" aria-hidden="true" />
           <div class="previa" id="previa-comprovante"><img alt="Prévia do comprovante" /><span class="dica">Foto anexada</span></div>
           <div class="erro-campo" id="erro-comprovante"></div>
-          <label class="marcar" style="margin-top:10px"><input type="checkbox" id="chk-data" /><span>Confirmo que o comprovante anexado tem data dos últimos dois meses.</span></label>
-          <div class="erro-campo" id="erro-chk-data"></div>
         </div>
 
         <div class="secao">
@@ -232,27 +230,29 @@
           <h2>Carta de próprio punho</h2>
           <p style="margin-bottom:10px">Para não optar ou cancelar o vale-transporte, escreva à mão uma carta curta, assine e envie uma foto dela aqui.</p>
           <div class="alerta"><div>A carta precisa ser <strong>escrita e assinada à mão por você</strong>, com data e local. Cartas digitadas ou impressas não são aceitas. A foto deve mostrar a folha inteira com a letra legível.</div></div>
+          <div class="campo" style="max-width:320px"><label class="rotulo" for="local">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="local" maxlength="60" placeholder="Ex.: Volta Redonda" /><div class="erro-campo" id="erro-local"></div></div>
           <details><summary>Ver modelo de texto para copiar à mão</summary><div class="modelo" id="modelo-carta"></div></details>
           <button type="button" class="btn-ghost" data-foto="carta">Tirar ou escolher foto</button>
           <input class="foto-input" type="file" accept="image/*" id="arq-carta" tabindex="-1" aria-hidden="true" />
           <div class="previa" id="previa-carta"><img alt="Prévia da carta" /><span class="dica">Foto anexada</span></div>
           <div class="erro-campo" id="erro-carta"></div>
-          <label class="marcar" style="margin-top:10px"><input type="checkbox" id="chk-carta" /><span>Confirmo que a carta foi escrita e assinada à mão por mim.</span></label>
-          <div class="erro-campo" id="erro-chk-carta"></div>
         </div>
       </div>
 
       <div class="secao" id="bloco-declaracoes">
         <h2>Declarações</h2>
         <div id="decl-opta" class="hidden">
-          <label class="marcar"><input type="checkbox" class="decl" /><span>Comprometo-me a atualizar as informações acima sempre que ocorrerem alterações e a utilizar os vales-transporte que me forem concedidos exclusivamente no percurso indicado.</span></label>
-          <label class="marcar"><input type="checkbox" class="decl" /><span>Estou ciente de que a declaração inexata que induza o empregador em erro, ou o uso indevido dos vales-transporte, configura justa causa para rescisão do contrato de trabalho por ato de improbidade (art. 482, "a", da CLT).</span></label>
+          <p class="decl-txt">Comprometo-me a atualizar as informações acima sempre que ocorrerem alterações e a utilizar os vales-transporte que me forem concedidos exclusivamente no percurso indicado.</p>
+          <p class="decl-txt">Estou ciente de que a declaração inexata que induza o empregador em erro, ou o uso indevido dos vales-transporte, configura justa causa para rescisão do contrato de trabalho por ato de improbidade (art. 482, "a", da CLT).</p>
+          <p class="decl-txt">Declaro que o comprovante de residência anexado tem data dos últimos dois meses.</p>
           <p class="dica">O desconto em folha é de até 6% do salário básico, conforme a Lei nº 7.418/1985.</p>
         </div>
         <div id="decl-nao" class="hidden">
-          <label class="marcar"><input type="checkbox" class="decl" /><span>Declaro que não desejo receber o vale-transporte (ou solicito o cancelamento do benefício atual) e estou ciente de que posso solicitá-lo novamente a qualquer momento, preenchendo nova declaração.</span></label>
+          <p class="decl-txt">Declaro que não desejo receber o vale-transporte (ou solicito o cancelamento do benefício atual) e estou ciente de que posso solicitá-lo novamente a qualquer momento, preenchendo nova declaração.</p>
+          <p class="decl-txt">Declaro que a carta anexada foi escrita e assinada à mão por mim.</p>
         </div>
         <p class="dica" id="decl-aviso">Escolha sua opção no início do formulário para ver as declarações.</p>
+        <label class="marcar hidden" id="decl-marcar" style="margin-top:10px"><input type="checkbox" id="decl-ok" /><span><strong>Declaro que as informações são verdadeiras</strong>, inclusive o que está escrito acima, e que este envio vale como minha assinatura eletrônica.</span></label>
         <div class="erro-campo" id="erro-declaracoes"></div>
       </div>
 
@@ -285,8 +285,6 @@
       </div>
 
       <div class="secao">
-        <label class="marcar"><input type="checkbox" id="assin" /><span>Confirmo que as informações são verdadeiras e que este envio vale como minha <strong>assinatura eletrônica</strong> desta declaração.</span></label>
-        <div class="erro-campo" id="erro-assin"></div>
         <div class="armadilha" aria-hidden="true"><label>Não preencha<input type="text" id="site" tabindex="-1" autocomplete="off" /></label></div>
         <div class="aviso-erro hidden" id="erro-geral" role="alert"></div>
         <button type="submit" class="btn-primary enviar" id="btn-enviar">Enviar declaração</button>
@@ -393,7 +391,7 @@
     $("#bloco-nao").classList.toggle("hidden", o !== "nao_opta");
     $("#decl-opta").classList.toggle("hidden", o !== "opta");
     $("#decl-nao").classList.toggle("hidden", o !== "nao_opta");
-    $("#decl-aviso").classList.add("hidden");
+    $("#decl-aviso").classList.add("hidden"); $("#decl-marcar").classList.remove("hidden");
     mostrarErro("erro-opcao", "");
     if (o === "nao_opta") montarModeloCarta();
     sessao = null;
@@ -501,7 +499,7 @@
     function falha(idErro, texto, idCampo) { mostrarErro(idErro, texto); if (idCampo) marcar(idCampo); ok = false; }
     if (!opcao) falha("erro-opcao", "Escolha uma das duas opções.");
     if ($("#nome").value.trim().split(/\s+/).filter(function (p) { return p.length > 1; }).length < 2) falha("erro-nome", "Informe seu nome completo.", "nome");
-    if ($("#local").value.trim().length < 2) falha("erro-local", "Informe a cidade.", "local");
+    if (opcao === "nao_opta" && $("#local").value.trim().length < 2) falha("erro-local", "Informe a cidade.", "local");
     if (opcao === "opta") {
       var cep = $("#cep").value.replace(/\D/g, "");
       if (!$("#rua").value.trim() || !$("#numero").value.trim() || !$("#bairro").value.trim() || !$("#cidade").value.trim() || cep.length !== 8 || !$("#uf").value) {
@@ -513,21 +511,18 @@
       var completo = function (l) { return l.length > 0 && l.every(function (x) { return x.empresa && x.linha && x.valor; }); };
       if (!completo(ida) || !completo(volta)) falha("erro-conducoes", "Preencha empresa, linha e valor de pelo menos uma condução na ida e uma na volta.");
       if (!fotos.comprovante) falha("erro-comprovante", "Anexe a foto do comprovante de residência.");
-      if (!$("#chk-data").checked) falha("erro-chk-data", "Confirme a data do comprovante.");
       if (!temCartao()) falha("erro-cartao", "Informe se você tem cartão de passagem.");
       else if (temCartao() === "sim" && !fotos.cartao) falha("erro-foto-cartao", "Anexe a foto do cartão de passagem.");
     } else if (opcao === "nao_opta") {
       if (!fotos.carta) falha("erro-carta", "Envie a foto da carta de próprio punho assinada.");
-      if (!$("#chk-carta").checked) falha("erro-chk-carta", "Confirme que a carta foi escrita e assinada à mão.");
     }
-    if (opcao && $$(".decl").filter(function (c) { return !c.closest(".hidden"); }).some(function (c) { return !c.checked; })) falha("erro-declaracoes", "Marque as declarações acima para continuar.");
+    if (opcao && !$("#decl-ok").checked) falha("erro-declaracoes", "Marque a declaração para continuar.");
     if (!$("#lgpd").checked) falha("erro-lgpd", "É necessário aceitar o termo para enviar.");
-    if (!$("#assin").checked) falha("erro-assin", "Confirme a assinatura eletrônica.");
     return ok;
   }
   function montarCorpo() {
     var c = {
-      acao: "iniciar", codigo: convite.codigo, opcao: opcao, nome: $("#nome").value.trim(), local: $("#local").value.trim(),
+      acao: "iniciar", codigo: convite.codigo, opcao: opcao, nome: $("#nome").value.trim(), local: opcao === "opta" ? $("#cidade").value.trim() : $("#local").value.trim(),
       declaracoes: true, lgpd: true, assinatura: true, site: $("#site").value, dispositivo: (navigator.userAgent || "").slice(0, 150),
       arquivos: { comprovante: false, cartao: false, carta: false }
     };
