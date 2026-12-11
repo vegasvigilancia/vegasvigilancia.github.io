@@ -139,6 +139,8 @@
 
     <div id="carregando" class="aviso-info">Carregando sua requisição</div>
 
+    <div id="aviso-link" class="alerta hidden" role="alert"><div id="aviso-link-texto"></div></div>
+
     <section id="caixa-codigo" class="hidden">
       <div class="campo">
         <label class="rotulo" for="codigo">Código da requisição</label>
@@ -370,6 +372,11 @@
     if (codigo.length !== 6) { mostrarCaixaCodigo(manual ? "O código tem 6 letras e números." : ""); return; }
     chamar({ acao: "convite", codigo: codigo }).then(function (r) {
       if (r.status === 200 && r.json.convite) { aplicarConvite(r.json.convite); return; }
+      if (r.status === 410) {
+        $("#carregando").classList.add("hidden"); $("#caixa-codigo").classList.add("hidden");
+        $("#aviso-link-texto").textContent = r.json.error || "Este link não pode mais ser usado. Procure o RH.";
+        $("#aviso-link").classList.remove("hidden"); return;
+      }
       mostrarCaixaCodigo(r.json.error || "Não foi possível abrir o código. Tente de novo.");
     }).catch(function () { mostrarCaixaCodigo("Sem conexão. Verifique a internet e tente de novo."); });
   }
