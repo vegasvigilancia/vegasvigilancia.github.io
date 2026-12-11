@@ -90,15 +90,16 @@
   .trecho { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
   .trecho-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .trecho-topo h3 { font-size: 14px; }
-  .linha-conducao { display: grid; grid-template-columns: 1fr 1fr 110px 40px; gap: 8px; align-items: end; margin-bottom: 10px; }
+  .linha-conducao { display: grid; grid-template-columns: 1fr 1fr 100px auto; gap: 8px; align-items: end; margin-bottom: 12px; }
+  .linha-conducao input { height: 42px; }
+  .linha-conducao .rotulo { white-space: nowrap; }
   .linha-conducao .campo { margin-bottom: 0; }
-  .remover { width: 40px; height: 40px; padding: 0; }
+  .remover { height: 42px; padding: 0 12px; }
   @media (max-width: 560px) { .linha-conducao { grid-template-columns: 1fr 100px; } .linha-conducao .remover { grid-column: span 2; width: 100%; } .linha-conducao .campo:first-child { grid-column: span 2; } }
   .total { font-size: 13px; color: var(--muted); text-align: right; }
 
   .alerta { display: flex; gap: 10px; align-items: flex-start; background: var(--chip-bg); border: 1px solid var(--border-control); border-radius: 8px; padding: 12px; font-size: 14px; margin-bottom: 12px; }
-  .alerta .material-icons-outlined { color: var(--primary); flex: 0 0 auto; }
-  .previa { display: none; align-items: center; gap: 12px; margin: 10px 0; }
+    .previa { display: none; align-items: center; gap: 12px; margin: 10px 0; }
   .previa.mostrar { display: flex; }
   .previa img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-control); }
   .foto-input { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -200,8 +201,8 @@
 
         <div class="secao">
           <h2>Comprovante de residência</h2>
-          <div class="alerta"><span class="material-icons-outlined" aria-hidden="true">info</span><div><strong>O comprovante precisa ter data dos últimos dois meses.</strong> Serve conta de luz, água, gás, telefone, internet ou fatura de cartão, em seu nome ou de familiar que mora com você. A foto deve mostrar o endereço e a data.</div></div>
-          <button type="button" class="btn-ghost" data-foto="comprovante"><span class="material-icons-outlined" aria-hidden="true">photo_camera</span>Tirar ou escolher foto</button>
+          <div class="alerta"><div><strong>O comprovante precisa ter data dos últimos dois meses.</strong> Serve conta de luz, água, gás, telefone, internet ou fatura de cartão, em seu nome ou de familiar que mora com você. A foto deve mostrar o endereço e a data.</div></div>
+          <button type="button" class="btn-ghost" data-foto="comprovante">Tirar ou escolher foto</button>
           <input class="foto-input" type="file" accept="image/*" id="arq-comprovante" tabindex="-1" aria-hidden="true" />
           <div class="previa" id="previa-comprovante"><img alt="Prévia do comprovante" /><span class="dica">Foto anexada</span></div>
           <div class="erro-campo" id="erro-comprovante"></div>
@@ -217,7 +218,7 @@
           <div class="erro-campo" id="erro-cartao"></div>
           <div id="cartao-campos" class="hidden">
             <p class="dica" style="margin:6px 0 10px">Tire uma foto da frente do cartão, mostrando o número.</p>
-            <button type="button" class="btn-ghost" data-foto="cartao"><span class="material-icons-outlined" aria-hidden="true">photo_camera</span>Tirar ou escolher foto</button>
+            <button type="button" class="btn-ghost" data-foto="cartao">Tirar ou escolher foto</button>
             <input class="foto-input" type="file" accept="image/*" id="arq-cartao" tabindex="-1" aria-hidden="true" />
             <div class="previa" id="previa-cartao"><img alt="Prévia do cartão" /><span class="dica">Foto anexada</span></div>
             <div class="erro-campo" id="erro-foto-cartao"></div>
@@ -230,9 +231,9 @@
         <div class="secao">
           <h2>Carta de próprio punho</h2>
           <p style="margin-bottom:10px">Para não optar ou cancelar o vale-transporte, escreva à mão uma carta curta, assine e envie uma foto dela aqui.</p>
-          <div class="alerta"><span class="material-icons-outlined" aria-hidden="true">info</span><div>A carta precisa ser <strong>escrita e assinada à mão por você</strong>, com data e local. Cartas digitadas ou impressas não são aceitas. A foto deve mostrar a folha inteira com a letra legível.</div></div>
+          <div class="alerta"><div>A carta precisa ser <strong>escrita e assinada à mão por você</strong>, com data e local. Cartas digitadas ou impressas não são aceitas. A foto deve mostrar a folha inteira com a letra legível.</div></div>
           <details><summary>Ver modelo de texto para copiar à mão</summary><div class="modelo" id="modelo-carta"></div></details>
-          <button type="button" class="btn-ghost" data-foto="carta"><span class="material-icons-outlined" aria-hidden="true">photo_camera</span>Tirar ou escolher foto</button>
+          <button type="button" class="btn-ghost" data-foto="carta">Tirar ou escolher foto</button>
           <input class="foto-input" type="file" accept="image/*" id="arq-carta" tabindex="-1" aria-hidden="true" />
           <div class="previa" id="previa-carta"><img alt="Prévia da carta" /><span class="dica">Foto anexada</span></div>
           <div class="erro-campo" id="erro-carta"></div>
@@ -407,10 +408,10 @@
   function addLinha(trecho, d) {
     var cont = document.querySelector('[data-trecho="' + trecho + '"] .linhas');
     var el = document.createElement("div"); el.className = "linha-conducao";
-    el.innerHTML = '<div class="campo"><label class="rotulo">Empresa de ônibus</label><input type="text" class="emp" maxlength="60" /></div>' +
-      '<div class="campo"><label class="rotulo">Nº ou nome da linha</label><input type="text" class="lin" maxlength="60" /></div>' +
+    el.innerHTML = '<div class="campo"><label class="rotulo">Empresa</label><input type="text" class="emp" maxlength="60" /></div>' +
+      '<div class="campo"><label class="rotulo">Linha</label><input type="text" class="lin" maxlength="60" /></div>' +
       '<div class="campo"><label class="rotulo">Valor (R$)</label><input type="text" class="val" inputmode="decimal" maxlength="8" placeholder="0,00" /></div>' +
-      '<button type="button" class="btn-ghost remover" aria-label="Remover condução"><span class="material-icons-outlined" aria-hidden="true">close</span></button>';
+      '<button type="button" class="btn-ghost remover" aria-label="Remover condução">Remover</button>';
     if (d) { el.querySelector(".emp").value = d.empresa; el.querySelector(".lin").value = d.linha; el.querySelector(".val").value = d.valor.toFixed(2).replace(".", ","); }
     el.querySelector(".remover").addEventListener("click", function () {
       if (cont.children.length > 1) el.parentNode.removeChild(el); else Array.prototype.forEach.call(el.querySelectorAll("input"), function (i) { i.value = ""; });
