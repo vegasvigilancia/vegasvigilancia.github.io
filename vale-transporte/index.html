@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src https://portal.vegasvigilancia.com.br https://dpnluhssgwvrdwefisqk.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Declaração de vale-transporte | Vegas Vigilância e Segurança</title>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("vegas-connect-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" />
+<style>
+  :root {
+    --font-sans: Arial, Helvetica, sans-serif;
+    --bg: #f5f5f5; --surface: #ffffff; --border: #e5e5e5; --border-control: #8f8f8f;
+    --text: #111111; --muted: #666666; --primary: #1976d2; --danger: #d32f2f; --chip-bg: #f2f2f2;
+    --shadow: 0 1px 6px rgba(0, 0, 0, 0.08); --radius-sm: 8px; --radius: 12px;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1117; --surface: #161b22; --border: #30363d; --border-control: #707070;
+    --text: #c9d1d9; --muted: #8b949e; --primary: #1f6feb; --danger: #f85149; --chip-bg: #21262d;
+    --shadow: 0 8px 24px rgba(1, 4, 9, 0.6);
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
+  button { font: inherit; cursor: pointer; }
+  .hidden { display: none !important; }
+
+  .brand-logo { display: block; width: 220px; max-width: 100%; height: auto; }
+  .brand-logo--dark { display: none; }
+  :root[data-theme="dark"] .brand-logo--light { display: none; }
+  :root[data-theme="dark"] .brand-logo--dark { display: block; }
+
+  .theme-toggle-fixed { position: fixed; top: 10px; right: 28px; z-index: 50; }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: transparent; color: var(--text); border: 1px solid var(--border-control); border-radius: var(--radius-sm); transition: border-color 0.15s, color 0.15s; }
+  .theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .theme-toggle .material-icons-outlined { font-size: 20px; line-height: 1; }
+
+  .pagina { flex: 1; display: flex; justify-content: center; padding: 56px 16px 32px; }
+  .cartao { width: 100%; max-width: 620px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 24px; align-self: flex-start; }
+  .logo { display: flex; justify-content: center; margin-bottom: 16px; }
+  .titulo { text-align: center; font-size: 20px; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .lead { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+
+  .campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .rotulo { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+  .dica { font-size: 13px; color: var(--muted); }
+  .campo input[type="text"], .campo select { width: 100%; padding: 10px 12px; background: var(--surface); color: var(--text); border: 1px solid var(--border-control); border-radius: 4px; font: inherit; }
+  .campo input:focus, .campo select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .campo input[aria-invalid="true"], .campo select[aria-invalid="true"] { border-color: var(--danger); }
+  .obrigatorio { color: var(--danger); font-weight: 700; }
+  .erro-campo { color: var(--danger); font-size: 13px; }
+  .erro-campo:empty { display: none; }
+  .grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .c1 { grid-column: span 1; } .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; }
+  @media (max-width: 560px) { .c2, .c3, .c4 { grid-column: span 6; } .cartao { padding: 20px 16px; } .theme-toggle-fixed { right: 16px; } }
+
+  .secao { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 22px; }
+  .secao h2 { font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+  .emp { background: var(--chip-bg); border: 1px solid var(--border-control); border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; }
+  .emp strong { display: block; }
+  .emp span { color: var(--muted); font-size: 13px; }
+
+  .btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border: 1px solid var(--primary); border-radius: 4px; font-size: 14px; font-weight: 600; text-transform: uppercase; max-width: 100%; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+  .btn-primary:disabled { opacity: 0.5; cursor: default; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-control); }
+  .btn-ghost:hover:not(:disabled) { color: var(--primary); border-color: var(--primary); }
+  .btn-ghost[aria-pressed="true"], .btn-ghost[aria-pressed="true"]:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-ghost .material-icons-outlined, .btn-primary .material-icons-outlined { font-size: 18px; }
+  .opcoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .opcoes > button { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.25; padding: 12px; }
+  @media (max-width: 480px) { .opcoes { grid-template-columns: 1fr; } }
+  .enviar { width: 100%; padding: 12px 16px; margin-top: 8px; }
+
+  .marcar { display: flex; flex-direction: row; align-items: flex-start; justify-content: flex-start; text-align: left; gap: 8px; width: 100%; font-size: 14px; cursor: pointer; margin-bottom: 10px; }
+  .marcar input { width: 16px; height: 16px; min-width: 16px; flex: 0 0 auto; margin-top: 3px; padding: 0; }
+  .marcar span { flex: 1 1 auto; text-align: left; }
+
+  .trecho { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+  .trecho-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .trecho-topo h3 { font-size: 14px; }
+  .linha-conducao { display: grid; grid-template-columns: 1fr 1fr 110px 40px; gap: 8px; align-items: end; margin-bottom: 10px; }
+  .linha-conducao .campo { margin-bottom: 0; }
+  .remover { width: 40px; height: 40px; padding: 0; }
+  @media (max-width: 560px) { .linha-conducao { grid-template-columns: 1fr 100px; } .linha-conducao .remover { grid-column: span 2; width: 100%; } .linha-conducao .campo:first-child { grid-column: span 2; } }
+  .total { font-size: 13px; color: var(--muted); text-align: right; }
+
+  .alerta { display: flex; gap: 10px; align-items: flex-start; background: var(--chip-bg); border: 1px solid var(--border-control); border-radius: 8px; padding: 12px; font-size: 14px; margin-bottom: 12px; }
+  .alerta .material-icons-outlined { color: var(--primary); flex: 0 0 auto; }
+  .previa { display: none; align-items: center; gap: 12px; margin: 10px 0; }
+  .previa.mostrar { display: flex; }
+  .previa img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-control); }
+  .foto-input { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .modelo { background: var(--chip-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 14px; line-height: 1.6; margin: 8px 0 12px; }
+  details summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+
+  .termo { max-height: 220px; overflow: auto; border: 1px solid var(--border-control); border-radius: 8px; padding: 4px 14px 12px; font-size: 13px; margin-bottom: 12px; }
+  .termo h3 { font-size: 13px; margin: 12px 0 4px; }
+  .termo ul { padding-left: 18px; }
+  .termo p { margin-top: 6px; }
+
+  .aviso-erro { color: var(--danger); font-size: 14px; text-align: center; margin: 12px 0; }
+  .aviso-info { text-align: center; color: var(--muted); font-size: 14px; margin: 16px 0; }
+  .armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sucesso { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 8px 0; }
+  .sucesso .material-icons-outlined { font-size: 48px; color: var(--primary); }
+  .protocolo { background: var(--chip-bg); border: 1px solid var(--border-control); border-radius: 8px; padding: 12px 24px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; letter-spacing: 0.08em; }
+  .rodape { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="theme-toggle-fixed">
+  <button type="button" class="theme-toggle" id="btn-tema" aria-label="Usar tema escuro" title="Usar tema escuro">
+    <span class="material-icons-outlined" id="icone-tema" aria-hidden="true">dark_mode</span>
+  </button>
+</div>
+
+<main class="pagina">
+  <div class="cartao">
+    <div class="logo">
+      <img class="brand-logo brand-logo--light" src="../assets/logo_name_black.png" alt="Vegas Vigilância" width="220" height="73" />
+      <img class="brand-logo brand-logo--dark" src="../assets/logo_name_white.png" alt="Vegas Vigilância" width="220" height="73" />
+    </div>
+    <h1 class="titulo">Declaração de vale-transporte</h1>
+    <p class="lead">Informe se deseja receber o vale-transporte. Leva poucos minutos e pode ser feito pelo celular.</p>
+
+    <div id="carregando" class="aviso-info">Carregando sua requisição</div>
+
+    <section id="caixa-codigo" class="hidden">
+      <div class="campo">
+        <label class="rotulo" for="codigo">Código da requisição</label>
+        <span class="dica">Digite o código de 6 letras e números que o RH enviou junto com o link.</span>
+        <input type="text" id="codigo" maxlength="6" autocomplete="off" autocapitalize="characters" style="max-width:200px;text-transform:uppercase;letter-spacing:3px;font-weight:600" />
+        <div class="erro-campo" id="erro-codigo"></div>
+      </div>
+      <button type="button" class="btn-primary" id="btn-codigo">Confirmar código</button>
+    </section>
+
+    <form id="form" class="hidden" novalidate autocomplete="off">
+      <div class="emp"><strong id="emp-razao"></strong><span id="emp-cnpj"></span></div>
+
+      <div class="campo">
+        <span class="rotulo">Sua opção <span class="obrigatorio" aria-hidden="true">*</span></span>
+        <div class="opcoes" role="group" aria-label="Sua opção">
+          <button type="button" class="btn-ghost" id="opt-opta" aria-pressed="false">Opto pelo vale-transporte</button>
+          <button type="button" class="btn-ghost" id="opt-nao" aria-pressed="false">Não opto / cancelar</button>
+        </div>
+        <div class="erro-campo" id="erro-opcao"></div>
+      </div>
+
+      <div class="secao">
+        <h2>Identificação</h2>
+        <div class="grade">
+          <div class="campo c4"><label class="rotulo" for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="nome" maxlength="120" autocomplete="name" /><div class="erro-campo" id="erro-nome"></div></div>
+          <div class="campo c2"><label class="rotulo" for="local">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="local" maxlength="60" placeholder="Ex.: Volta Redonda" /><div class="erro-campo" id="erro-local"></div></div>
+        </div>
+        <p class="dica" id="data-linha"></p>
+      </div>
+
+      <div id="bloco-opta" class="hidden">
+        <div class="secao">
+          <h2>Endereço residencial</h2>
+          <div class="grade">
+            <div class="campo c4"><label class="rotulo" for="rua">Rua ou avenida <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="rua" maxlength="120" autocomplete="address-line1" /></div>
+            <div class="campo c2"><label class="rotulo" for="numero">Número <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="numero" maxlength="12" /></div>
+            <div class="campo c3"><label class="rotulo" for="compl">Complemento</label><input type="text" id="compl" maxlength="60" /></div>
+            <div class="campo c3"><label class="rotulo" for="bairro">Bairro <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="bairro" maxlength="60" /></div>
+            <div class="campo c3"><label class="rotulo" for="cidade">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="cidade" maxlength="60" autocomplete="address-level2" /></div>
+            <div class="campo c2"><label class="rotulo" for="cep">CEP <span class="obrigatorio" aria-hidden="true">*</span></label><input type="text" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" /></div>
+            <div class="campo c1"><label class="rotulo" for="uf">UF <span class="obrigatorio" aria-hidden="true">*</span></label><select id="uf"></select></div>
+          </div>
+          <div class="erro-campo" id="erro-endereco"></div>
+        </div>
+
+        <div class="secao">
+          <h2>Conduções utilizadas</h2>
+          <p class="dica" style="margin-bottom:12px">Informe os meios de transporte coletivo, público e regular do seu trajeto: empresa de ônibus, número ou nome da linha e valor da passagem. Se pegar mais de um ônibus, adicione outra condução.</p>
+          <div class="trecho" data-trecho="ida">
+            <div class="trecho-topo"><h3>Da residência para o trabalho</h3><button type="button" class="btn-ghost" data-add="ida">Adicionar condução</button></div>
+            <div class="linhas"></div><div class="total" data-total="ida"></div>
+          </div>
+          <div class="trecho" data-trecho="volta">
+            <div class="trecho-topo"><h3>Do trabalho para a residência</h3>
+              <span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-ghost" id="copiar-ida">Mesmo trajeto da ida</button><button type="button" class="btn-ghost" data-add="volta">Adicionar condução</button></span></div>
+            <div class="linhas"></div><div class="total" data-total="volta"></div>
+          </div>
+          <div class="erro-campo" id="erro-conducoes"></div>
+        </div>
+
+        <div class="secao">
+          <h2>Comprovante de residência</h2>
+          <div class="alerta"><span class="material-icons-outlined" aria-hidden="true">info</span><div><strong>O comprovante precisa ter data dos últimos dois meses.</strong> Serve conta de luz, água, gás, telefone, internet ou fatura de cartão, em seu nome ou de familiar que mora com você. A foto deve mostrar o endereço e a data.</div></div>
+          <button type="button" class="btn-ghost" data-foto="comprovante"><span class="material-icons-outlined" aria-hidden="true">photo_camera</span>Tirar ou escolher foto</button>
+          <input class="foto-input" type="file" accept="image/*" id="arq-comprovante" tabindex="-1" aria-hidden="true" />
+          <div class="previa" id="previa-comprovante"><img alt="Prévia do comprovante" /><span class="dica">Foto anexada</span></div>
+          <div class="erro-campo" id="erro-comprovante"></div>
+          <label class="marcar" style="margin-top:10px"><input type="checkbox" id="chk-data" /><span>Confirmo que o comprovante anexado tem data dos últimos dois meses.</span></label>
+          <div class="erro-campo" id="erro-chk-data"></div>
+        </div>
+
+        <div class="secao">
+          <h2>Cartão de passagem</h2>
+          <p class="dica" style="margin-bottom:10px">Você já tem cartão de passagem (Riocard Mais ou cartão da empresa de ônibus)?</p>
+          <label class="marcar"><input type="radio" name="tem-cartao" value="sim" /><span>Sim, já tenho cartão de passagem.</span></label>
+          <label class="marcar"><input type="radio" name="tem-cartao" value="nao" /><span>Não, ainda não tenho cartão de passagem.</span></label>
+          <div class="erro-campo" id="erro-cartao"></div>
+          <div id="cartao-campos" class="hidden">
+            <p class="dica" style="margin:6px 0 10px">Tire uma foto da frente do cartão, mostrando o número.</p>
+            <button type="button" class="btn-ghost" data-foto="cartao"><span class="material-icons-outlined" aria-hidden="true">photo_camera</span>Tirar ou escolher foto</button>
+            <input class="foto-input" type="file" accept="image/*" id="arq-cartao" tabindex="-1" aria-hidden="true" />
+            <div class="previa" id="previa-cartao"><img alt="Prévia do cartão" /><span class="dica">Foto anexada</span></div>
+            <div class="erro-campo" id="erro-foto-cartao"></div>
+            <div class="campo" style="margin-top:12px;max-width:300px"><label class="rotulo" for="cartao-num">Número do cartão (opcional)</label><input type="text" id="cartao-num" inputmode="numeric" maxlength="30" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bloco-nao" class="hidden">
+        <div class="secao">
+          <h2>Carta de próprio punho</h2>
+          <p style="margin-bottom:10px">Para não optar ou cancelar o vale-transporte, escreva à mão uma carta curta, assine e envie uma foto dela aqui.</p>
+          <div class="alerta"><span class="material-icons-outlined" aria-hidden="true">info</span><div>A carta precisa ser <strong>escrita e assinada à mão por você</strong>, com data e local. Cartas digitadas ou impressas não são aceitas. A foto deve mostrar a folha inteira com a letra legível.</div></div>
+          <details><summary>Ver modelo de texto para copiar à mão</summary><div class="modelo" id="modelo-carta"></div></details>
+          <button type="button" class="btn-ghost" data-foto="carta"><span class="material-icons-outlined" aria-hidden="true">photo_camera</span>Tirar ou escolher foto</button>
+          <input class="foto-input" type="file" accept="image/*" id="arq-carta" tabindex="-1" aria-hidden="true" />
+          <div class="previa" id="previa-carta"><img alt="Prévia da carta" /><span class="dica">Foto anexada</span></div>
+          <div class="erro-campo" id="erro-carta"></div>
+          <label class="marcar" style="margin-top:10px"><input type="checkbox" id="chk-carta" /><span>Confirmo que a carta foi escrita e assinada à mão por mim.</span></label>
+          <div class="erro-campo" id="erro-chk-carta"></div>
+        </div>
+      </div>
+
+      <div class="secao" id="bloco-declaracoes">
+        <h2>Declarações</h2>
+        <div id="decl-opta" class="hidden">
+          <label class="marcar"><input type="checkbox" class="decl" /><span>Comprometo-me a atualizar as informações acima sempre que ocorrerem alterações e a utilizar os vales-transporte que me forem concedidos exclusivamente no percurso indicado.</span></label>
+          <label class="marcar"><input type="checkbox" class="decl" /><span>Estou ciente de que a declaração inexata que induza o empregador em erro, ou o uso indevido dos vales-transporte, configura justa causa para rescisão do contrato de trabalho por ato de improbidade (art. 482, "a", da CLT).</span></label>
+          <p class="dica">O desconto em folha é de até 6% do salário básico, conforme a Lei nº 7.418/1985.</p>
+        </div>
+        <div id="decl-nao" class="hidden">
+          <label class="marcar"><input type="checkbox" class="decl" /><span>Declaro que não desejo receber o vale-transporte (ou solicito o cancelamento do benefício atual) e estou ciente de que posso solicitá-lo novamente a qualquer momento, preenchendo nova declaração.</span></label>
+        </div>
+        <p class="dica" id="decl-aviso">Escolha sua opção no início do formulário para ver as declarações.</p>
+        <div class="erro-campo" id="erro-declaracoes"></div>
+      </div>
+
+      <div class="secao">
+        <h2>Termo de consentimento e aviso de privacidade (LGPD)</h2>
+        <div class="termo" tabindex="0" aria-label="Texto do termo de privacidade">
+          <p style="margin-top:12px">Em atendimento à Lei Geral de Proteção de Dados (Lei nº 13.709/2018), os dados informados neste formulário são coletados pela <strong class="lgpd-emp">empresa empregadora</strong><span class="lgpd-cnpj"></span>, na qualidade de controladora, para as seguintes finalidades:</p>
+          <ul>
+            <li>Cumprimento de obrigações legais e trabalhistas relativas ao vale-transporte (Lei nº 7.418/1985 e Decreto nº 10.854/2021).</li>
+            <li>Execução do contrato de trabalho e concessão de benefícios.</li>
+            <li>Comunicação interna e operacional entre a empresa e o colaborador.</li>
+          </ul>
+          <h3>Dados coletados</h3>
+          <p>Nome, endereço residencial, trajeto e conduções utilizadas, valores de passagem, imagem do comprovante de residência, imagem do cartão de passagem e, para quem não opta pelo benefício, imagem da carta de próprio punho. Não são coletados dados pessoais sensíveis.</p>
+          <h3>Base legal</h3>
+          <ul>
+            <li><strong>Cumprimento de obrigação legal ou regulatória</strong> (art. 7º, II, da LGPD): a concessão do vale-transporte é obrigação do empregador, que exige declaração do empregado.</li>
+            <li><strong>Execução de contrato</strong> (art. 7º, V, da LGPD): gestão do contrato de trabalho e dos benefícios dele decorrentes.</li>
+            <li><strong>Exercício regular de direitos</strong> (art. 7º, VI, da LGPD): guarda da declaração para eventual defesa em processo judicial, administrativo ou fiscalizatório.</li>
+          </ul>
+          <h3>Compartilhamento</h3>
+          <p>Os dados poderão ser compartilhados apenas com órgãos públicos para cumprimento de obrigações legais, com a operadora do vale-transporte e com prestadores de serviço de folha de pagamento e contabilidade, sempre para as finalidades acima.</p>
+          <h3>Seus direitos</h3>
+          <p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento confirmação do tratamento, acesso, correção, informações sobre compartilhamento e demais direitos previstos em lei, procurando o RH da empresa.</p>
+          <h3>Acesso às informações</h3>
+          <p>Suas respostas e fotos ficam em ambiente restrito da empresa e acessíveis apenas à equipe de RH responsável.</p>
+        </div>
+        <label class="marcar"><input type="checkbox" id="lgpd" /><span><strong>Li e estou de acordo</strong> com o termo de consentimento e aviso de privacidade acima, e autorizo o tratamento dos meus dados para as finalidades descritas.</span></label>
+        <div class="erro-campo" id="erro-lgpd"></div>
+      </div>
+
+      <div class="secao">
+        <label class="marcar"><input type="checkbox" id="assin" /><span>Confirmo que as informações são verdadeiras e que este envio vale como minha <strong>assinatura eletrônica</strong> desta declaração.</span></label>
+        <div class="erro-campo" id="erro-assin"></div>
+        <div class="armadilha" aria-hidden="true"><label>Não preencha<input type="text" id="site" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="aviso-erro hidden" id="erro-geral" role="alert"></div>
+        <button type="submit" class="btn-primary enviar" id="btn-enviar">Enviar declaração</button>
+      </div>
+    </form>
+
+    <div class="sucesso hidden" id="sucesso">
+      <span class="material-icons-outlined" aria-hidden="true">check_circle</span>
+      <p><strong>Declaração enviada com sucesso.</strong></p>
+      <div class="protocolo" id="protocolo"></div>
+      <p>Guarde este número de protocolo. O RH já recebeu sua declaração.</p>
+    </div>
+
+    <p class="rodape" id="rodape">Departamento Pessoal</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://portal.vegasvigilancia.com.br/api/connect/vale-transporte";
+  var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var UFS = ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"];
+  var LIMITE_FOTO = 1800000; // o bucket aceita até 2 MB por foto
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+  /* ---------- tema ---------- */
+  var elTema = $("#btn-tema"), elIcone = $("#icone-tema");
+  function pintarTema() {
+    var escuro = document.documentElement.getAttribute("data-theme") === "dark";
+    elIcone.textContent = escuro ? "light_mode" : "dark_mode";
+    elTema.setAttribute("aria-label", escuro ? "Usar tema claro" : "Usar tema escuro");
+    elTema.setAttribute("title", escuro ? "Usar tema claro" : "Usar tema escuro");
+  }
+  elTema.addEventListener("click", function () {
+    var escuro = document.documentElement.getAttribute("data-theme") === "dark";
+    if (escuro) document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", "dark");
+    try { localStorage.setItem("vegas-connect-theme", escuro ? "light" : "dark"); } catch (e) {}
+    pintarTema();
+  });
+  pintarTema();
+
+  /* ---------- utilidades ---------- */
+  var hoje = new Date();
+  var dataTexto = hoje.getDate() + " de " + MESES[hoje.getMonth()] + " de " + hoje.getFullYear();
+  $("#data-linha").textContent = "Data da declaração: " + dataTexto;
+  UFS.forEach(function (u) { var o = document.createElement("option"); o.value = u; o.textContent = u; $("#uf").appendChild(o); });
+  $("#uf").value = "RJ";
+
+  function money(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+  function parseVal(s) { s = String(s || "").trim().replace(/\./g, "").replace(",", "."); var v = parseFloat(s); return isFinite(v) && v > 0 && v < 1000 ? Math.round(v * 100) / 100 : null; }
+  function mostrarErro(id, texto) { var el = $("#" + id); if (el) el.textContent = texto || ""; }
+  function limparErros() { $$(".erro-campo").forEach(function (e) { e.textContent = ""; }); $$("[aria-invalid]").forEach(function (e) { e.removeAttribute("aria-invalid"); }); $("#erro-geral").classList.add("hidden"); }
+
+  var convite = null;
+  var opcao = null;
+  var fotos = { comprovante: null, cartao: null, carta: null };
+  var sessao = null; // envio já aberto no Portal, para repetir só o passo que falhou
+
+  /* ---------- convite ---------- */
+  function chamar(corpo) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); });
+  }
+  function aplicarConvite(c) {
+    convite = c;
+    $("#emp-razao").textContent = c.razao;
+    $("#emp-cnpj").textContent = "CNPJ " + c.cnpj;
+    $("#rodape").textContent = "Departamento Pessoal, " + c.razao + ", CNPJ " + c.cnpj;
+    $$(".lgpd-emp").forEach(function (x) { x.textContent = c.razao; });
+    $$(".lgpd-cnpj").forEach(function (x) { x.textContent = ", inscrita no CNPJ sob o nº " + c.cnpj; });
+    document.title = "Declaração de vale-transporte | " + c.razao;
+    if (!$("#nome").value) $("#nome").value = c.nome || "";
+    $("#carregando").classList.add("hidden"); $("#caixa-codigo").classList.add("hidden"); $("#form").classList.remove("hidden");
+  }
+  function mostrarCaixaCodigo(erro) {
+    $("#carregando").classList.add("hidden"); $("#caixa-codigo").classList.remove("hidden");
+    if (erro) mostrarErro("erro-codigo", erro);
+  }
+  function abrirCodigo(codigo, manual) {
+    codigo = String(codigo || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (codigo.length !== 6) { mostrarCaixaCodigo(manual ? "O código tem 6 letras e números." : ""); return; }
+    chamar({ acao: "convite", codigo: codigo }).then(function (r) {
+      if (r.status === 200 && r.json.convite) { aplicarConvite(r.json.convite); return; }
+      mostrarCaixaCodigo(r.json.error || "Não foi possível abrir o código. Tente de novo.");
+    }).catch(function () { mostrarCaixaCodigo("Sem conexão. Verifique a internet e tente de novo."); });
+  }
+  $("#codigo").addEventListener("input", function (e) { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
+  $("#btn-codigo").addEventListener("click", function () { mostrarErro("erro-codigo", ""); abrirCodigo($("#codigo").value, true); });
+  abrirCodigo(new URLSearchParams(window.location.search).get("c"), false);
+
+  /* ---------- opção ---------- */
+  function montarModeloCarta() {
+    var nome = $("#nome").value.trim() || "[seu nome completo]";
+    var cidade = $("#local").value.trim() || "[sua cidade]";
+    $("#modelo-carta").textContent = "Eu, " + nome + ", declaro que não desejo receber o vale-transporte (ou solicito o cancelamento do benefício atual) fornecido pela empresa " + (convite ? convite.razao : "") + ". " + cidade + ", " + dataTexto + ". Assinatura: ____________________";
+  }
+  function escolher(o) {
+    opcao = o;
+    $("#opt-opta").setAttribute("aria-pressed", String(o === "opta"));
+    $("#opt-nao").setAttribute("aria-pressed", String(o === "nao_opta"));
+    $("#bloco-opta").classList.toggle("hidden", o !== "opta");
+    $("#bloco-nao").classList.toggle("hidden", o !== "nao_opta");
+    $("#decl-opta").classList.toggle("hidden", o !== "opta");
+    $("#decl-nao").classList.toggle("hidden", o !== "nao_opta");
+    $("#decl-aviso").classList.add("hidden");
+    mostrarErro("erro-opcao", "");
+    if (o === "nao_opta") montarModeloCarta();
+    sessao = null;
+  }
+  $("#opt-opta").addEventListener("click", function () { escolher("opta"); });
+  $("#opt-nao").addEventListener("click", function () { escolher("nao_opta"); });
+  $("#nome").addEventListener("input", function () { sessao = null; if (opcao === "nao_opta") montarModeloCarta(); });
+  $("#local").addEventListener("input", function () { sessao = null; if (opcao === "nao_opta") montarModeloCarta(); });
+  $("#form").addEventListener("input", function () { sessao = null; });
+
+  /* ---------- conduções ---------- */
+  function addLinha(trecho, d) {
+    var cont = document.querySelector('[data-trecho="' + trecho + '"] .linhas');
+    var el = document.createElement("div"); el.className = "linha-conducao";
+    el.innerHTML = '<div class="campo"><label class="rotulo">Empresa de ônibus</label><input type="text" class="emp" maxlength="60" /></div>' +
+      '<div class="campo"><label class="rotulo">Nº ou nome da linha</label><input type="text" class="lin" maxlength="60" /></div>' +
+      '<div class="campo"><label class="rotulo">Valor (R$)</label><input type="text" class="val" inputmode="decimal" maxlength="8" placeholder="0,00" /></div>' +
+      '<button type="button" class="btn-ghost remover" aria-label="Remover condução"><span class="material-icons-outlined" aria-hidden="true">close</span></button>';
+    if (d) { el.querySelector(".emp").value = d.empresa; el.querySelector(".lin").value = d.linha; el.querySelector(".val").value = d.valor.toFixed(2).replace(".", ","); }
+    el.querySelector(".remover").addEventListener("click", function () {
+      if (cont.children.length > 1) el.parentNode.removeChild(el); else Array.prototype.forEach.call(el.querySelectorAll("input"), function (i) { i.value = ""; });
+      totais(); sessao = null;
+    });
+    el.querySelector(".val").addEventListener("input", function (e) { e.target.value = e.target.value.replace(/[^\d,.]/g, ""); totais(); });
+    cont.appendChild(el);
+  }
+  function lerTrecho(trecho) {
+    return $$('[data-trecho="' + trecho + '"] .linha-conducao').map(function (l) {
+      var e = l.querySelector(".emp").value.trim(), n = l.querySelector(".lin").value.trim(), v = l.querySelector(".val").value.trim();
+      return { empresa: e, linha: n, valor: parseVal(v), vazio: !e && !n && !v };
+    }).filter(function (x) { return !x.vazio; });
+  }
+  function totais() {
+    ["ida", "volta"].forEach(function (t) {
+      var soma = lerTrecho(t).reduce(function (a, b) { return a + (b.valor || 0); }, 0);
+      document.querySelector('[data-total="' + t + '"]').textContent = soma ? "Total do trecho: " + money(soma) : "";
+    });
+  }
+  $$("[data-add]").forEach(function (b) { b.addEventListener("click", function () { addLinha(b.getAttribute("data-add")); sessao = null; }); });
+  $("#copiar-ida").addEventListener("click", function () {
+    var ida = lerTrecho("ida").filter(function (x) { return x.valor; }).reverse();
+    document.querySelector('[data-trecho="volta"] .linhas').innerHTML = "";
+    if (!ida.length) addLinha("volta"); else ida.forEach(function (d) { addLinha("volta", d); });
+    totais(); sessao = null;
+  });
+  addLinha("ida"); addLinha("volta");
+  $("#cep").addEventListener("input", function (e) { var d = e.target.value.replace(/\D/g, "").slice(0, 8); e.target.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; });
+
+  /* ---------- cartão ---------- */
+  function temCartao() { var r = document.querySelector('input[name="tem-cartao"]:checked'); return r ? r.value : null; }
+  $$('input[name="tem-cartao"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      $("#cartao-campos").classList.toggle("hidden", temCartao() !== "sim");
+      if (temCartao() !== "sim") { fotos.cartao = null; pintarPrevia("cartao"); $("#cartao-num").value = ""; }
+      mostrarErro("erro-cartao", "");
+    });
+  });
+
+  /* ---------- fotos ---------- */
+  function comprimir(arquivo) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(arquivo), img = new Image();
+      img.onload = function () {
+        var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, max = 1800, q = 0.82, tentativa = 0;
+        function passo() {
+          var s = Math.min(1, max / Math.max(W, H)), c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(W * s)); c.height = Math.max(1, Math.round(H * s));
+          var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(function (blob) {
+            if (!blob) { URL.revokeObjectURL(url); reject(new Error("falha")); return; }
+            if (blob.size <= LIMITE_FOTO || tentativa >= 12) { URL.revokeObjectURL(url); resolve(blob); return; }
+            tentativa++; if (q > 0.5) q -= 0.08; else max = Math.round(max * 0.8);
+            passo();
+          }, "image/jpeg", q);
+        }
+        passo();
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("formato")); };
+      img.src = url;
+    });
+  }
+  function pintarPrevia(tipo) {
+    var box = $("#previa-" + tipo), img = box.querySelector("img");
+    if (img.getAttribute("data-url")) { URL.revokeObjectURL(img.getAttribute("data-url")); img.removeAttribute("data-url"); }
+    if (fotos[tipo]) { var u = URL.createObjectURL(fotos[tipo]); img.src = u; img.setAttribute("data-url", u); box.classList.add("mostrar"); }
+    else { img.removeAttribute("src"); box.classList.remove("mostrar"); }
+  }
+  var ERRO_FOTO = { comprovante: "erro-comprovante", cartao: "erro-foto-cartao", carta: "erro-carta" };
+  $$("[data-foto]").forEach(function (b) { b.addEventListener("click", function () { $("#arq-" + b.getAttribute("data-foto")).click(); }); });
+  ["comprovante", "cartao", "carta"].forEach(function (tipo) {
+    $("#arq-" + tipo).addEventListener("change", function (e) {
+      var arq = e.target.files && e.target.files[0]; e.target.value = "";
+      if (!arq) return;
+      mostrarErro(ERRO_FOTO[tipo], "Preparando a foto");
+      comprimir(arq).then(function (blob) { fotos[tipo] = blob; mostrarErro(ERRO_FOTO[tipo], ""); pintarPrevia(tipo); sessao = null; })
+        .catch(function () { mostrarErro(ERRO_FOTO[tipo], "Não foi possível ler esta foto. Tente tirar outra."); });
+    });
+  });
+
+  /* ---------- validação e envio ---------- */
+  function marcar(id) { var el = $("#" + id); if (el) el.setAttribute("aria-invalid", "true"); }
+  function validar() {
+    limparErros();
+    var ok = true;
+    function falha(idErro, texto, idCampo) { mostrarErro(idErro, texto); if (idCampo) marcar(idCampo); ok = false; }
+    if (!opcao) falha("erro-opcao", "Escolha uma das duas opções.");
+    if ($("#nome").value.trim().split(/\s+/).filter(function (p) { return p.length > 1; }).length < 2) falha("erro-nome", "Informe seu nome completo.", "nome");
+    if ($("#local").value.trim().length < 2) falha("erro-local", "Informe a cidade.", "local");
+    if (opcao === "opta") {
+      var cep = $("#cep").value.replace(/\D/g, "");
+      if (!$("#rua").value.trim() || !$("#numero").value.trim() || !$("#bairro").value.trim() || !$("#cidade").value.trim() || cep.length !== 8 || !$("#uf").value) {
+        falha("erro-endereco", "Preencha rua, número, bairro, cidade, CEP (8 dígitos) e estado.");
+        ["rua", "numero", "bairro", "cidade"].forEach(function (i) { if (!$("#" + i).value.trim()) marcar(i); });
+        if (cep.length !== 8) marcar("cep");
+      }
+      var ida = lerTrecho("ida"), volta = lerTrecho("volta");
+      var completo = function (l) { return l.length > 0 && l.every(function (x) { return x.empresa && x.linha && x.valor; }); };
+      if (!completo(ida) || !completo(volta)) falha("erro-conducoes", "Preencha empresa, linha e valor de pelo menos uma condução na ida e uma na volta.");
+      if (!fotos.comprovante) falha("erro-comprovante", "Anexe a foto do comprovante de residência.");
+      if (!$("#chk-data").checked) falha("erro-chk-data", "Confirme a data do comprovante.");
+      if (!temCartao()) falha("erro-cartao", "Informe se você tem cartão de passagem.");
+      else if (temCartao() === "sim" && !fotos.cartao) falha("erro-foto-cartao", "Anexe a foto do cartão de passagem.");
+    } else if (opcao === "nao_opta") {
+      if (!fotos.carta) falha("erro-carta", "Envie a foto da carta de próprio punho assinada.");
+      if (!$("#chk-carta").checked) falha("erro-chk-carta", "Confirme que a carta foi escrita e assinada à mão.");
+    }
+    if (opcao && $$(".decl").filter(function (c) { return !c.closest(".hidden"); }).some(function (c) { return !c.checked; })) falha("erro-declaracoes", "Marque as declarações acima para continuar.");
+    if (!$("#lgpd").checked) falha("erro-lgpd", "É necessário aceitar o termo para enviar.");
+    if (!$("#assin").checked) falha("erro-assin", "Confirme a assinatura eletrônica.");
+    return ok;
+  }
+  function montarCorpo() {
+    var c = {
+      acao: "iniciar", codigo: convite.codigo, opcao: opcao, nome: $("#nome").value.trim(), local: $("#local").value.trim(),
+      declaracoes: true, lgpd: true, assinatura: true, site: $("#site").value, dispositivo: (navigator.userAgent || "").slice(0, 150),
+      arquivos: { comprovante: false, cartao: false, carta: false }
+    };
+    if (opcao === "opta") {
+      c.endereco = { rua: $("#rua").value.trim(), numero: $("#numero").value.trim(), complemento: $("#compl").value.trim(), bairro: $("#bairro").value.trim(), cidade: $("#cidade").value.trim(), uf: $("#uf").value, cep: $("#cep").value };
+      c.ida = lerTrecho("ida").map(function (x) { return { empresa: x.empresa, linha: x.linha, valor: x.valor }; });
+      c.volta = lerTrecho("volta").map(function (x) { return { empresa: x.empresa, linha: x.linha, valor: x.valor }; });
+      c.comprovanteDataOk = true; c.temCartao = temCartao(); c.cartaoNumero = $("#cartao-num").value.trim();
+      c.arquivos.comprovante = true; c.arquivos.cartao = temCartao() === "sim";
+    } else {
+      c.cartaConfirmada = true; c.arquivos.carta = true;
+    }
+    return c;
+  }
+  function subir(up, blob) {
+    var fd = new FormData();
+    fd.append("cacheControl", "3600");
+    fd.append("", new Blob([blob], { type: "image/jpeg" }));
+    return fetch(up.url, { method: "PUT", headers: { "x-upsert": "false" }, body: fd }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function erroGeral(t) { var e = $("#erro-geral"); e.textContent = t; e.classList.remove("hidden"); e.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  var enviando = false;
+  function liberar() { enviando = false; $("#btn-enviar").disabled = false; $("#btn-enviar").textContent = "Enviar declaração"; }
+
+  function abrirSessao() {
+    if (sessao) return Promise.resolve(sessao);
+    return chamar(montarCorpo()).then(function (r) {
+      if (r.status !== 200) { var e = new Error(r.json.error || "Não foi possível enviar. Tente novamente."); e.detalhes = r.json.erros || null; throw e; }
+      sessao = { id: r.json.id, protocolo: r.json.protocolo, uploads: r.json.uploads || {}, subidos: {} };
+      return sessao;
+    });
+  }
+  function enviarFotos(s) {
+    var tipos = Object.keys(s.uploads).filter(function (t) { return !s.subidos[t]; });
+    return tipos.reduce(function (p, t) {
+      return p.then(function () { return subir(s.uploads[t], fotos[t]).then(function (ok) { if (ok) s.subidos[t] = true; }); });
+    }, Promise.resolve());
+  }
+  var MAPA_ERROS = { nome: "erro-nome", local: "erro-local", endereco: "erro-endereco", conducoes: "erro-conducoes", comprovante: "erro-comprovante", carta: "erro-carta", lgpd: "erro-lgpd", assinatura: "erro-assin", declaracoes: "erro-declaracoes", cartao: "erro-cartao", fotoCartao: "erro-foto-cartao", opcao: "erro-opcao" };
+  function tentarEnviar() {
+    if (enviando || !convite) return;
+    if (!validar()) { var primeiro = document.querySelector(".erro-campo:not(:empty)"); if (primeiro) primeiro.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    enviando = true; $("#btn-enviar").disabled = true; $("#btn-enviar").textContent = "Enviando";
+    abrirSessao().then(function (s) {
+      return enviarFotos(s).then(function () { return chamar({ acao: "confirmar", id: s.id, protocolo: s.protocolo }); });
+    }).then(function (r) {
+      if (r.status !== 200) {
+        if (r.status === 422 || r.status === 404) sessao = null;
+        throw new Error(r.json.error || "Não foi possível concluir o envio. Toque em enviar para tentar de novo.");
+      }
+      $("#form").classList.add("hidden"); $("#protocolo").textContent = r.json.protocolo; $("#sucesso").classList.remove("hidden");
+      $("#sucesso").scrollIntoView({ behavior: "smooth", block: "start" });
+      fotos = { comprovante: null, cartao: null, carta: null };
+    }).catch(function (e) {
+      if (e && e.detalhes) Object.keys(e.detalhes).forEach(function (k) { if (MAPA_ERROS[k]) mostrarErro(MAPA_ERROS[k], e.detalhes[k]); });
+      var texto = e && e.message && e.message !== "Failed to fetch" && e.message !== "Load failed" ? e.message : "Sem conexão. Verifique a internet e toque em enviar para tentar de novo.";
+      erroGeral(texto);
+    }).then(liberar, liberar);
+  }
+  $("#form").addEventListener("submit", function (ev) { ev.preventDefault(); tentarEnviar(); });
+})();
+</script>
+</body>
+</html>
