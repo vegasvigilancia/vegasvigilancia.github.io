@@ -408,21 +408,21 @@
   function addLinha(trecho, d) {
     var cont = document.querySelector('[data-trecho="' + trecho + '"] .linhas');
     var el = document.createElement("div"); el.className = "linha-conducao";
-    el.innerHTML = '<div class="campo"><label class="rotulo">Empresa</label><input type="text" class="emp" maxlength="60" /></div>' +
-      '<div class="campo"><label class="rotulo">Linha</label><input type="text" class="lin" maxlength="60" /></div>' +
-      '<div class="campo"><label class="rotulo">Valor (R$)</label><input type="text" class="val" inputmode="decimal" maxlength="8" placeholder="0,00" /></div>' +
+    el.innerHTML = '<div class="campo"><label class="rotulo">Empresa</label><input type="text" class="cd-emp" maxlength="60" /></div>' +
+      '<div class="campo"><label class="rotulo">Linha</label><input type="text" class="cd-lin" maxlength="60" /></div>' +
+      '<div class="campo"><label class="rotulo">Valor (R$)</label><input type="text" class="cd-val" inputmode="decimal" maxlength="8" placeholder="0,00" /></div>' +
       '<button type="button" class="btn-ghost remover" aria-label="Remover condução">Remover</button>';
-    if (d) { el.querySelector(".emp").value = d.empresa; el.querySelector(".lin").value = d.linha; el.querySelector(".val").value = d.valor.toFixed(2).replace(".", ","); }
+    if (d) { el.querySelector(".cd-emp").value = d.empresa; el.querySelector(".cd-lin").value = d.linha; el.querySelector(".cd-val").value = d.valor.toFixed(2).replace(".", ","); }
     el.querySelector(".remover").addEventListener("click", function () {
       if (cont.children.length > 1) el.parentNode.removeChild(el); else Array.prototype.forEach.call(el.querySelectorAll("input"), function (i) { i.value = ""; });
       totais(); sessao = null;
     });
-    el.querySelector(".val").addEventListener("input", function (e) { e.target.value = e.target.value.replace(/[^\d,.]/g, ""); totais(); });
+    el.querySelector(".cd-val").addEventListener("input", function (e) { e.target.value = e.target.value.replace(/[^\d,.]/g, ""); totais(); });
     cont.appendChild(el);
   }
   function lerTrecho(trecho) {
     return $$('[data-trecho="' + trecho + '"] .linha-conducao').map(function (l) {
-      var e = l.querySelector(".emp").value.trim(), n = l.querySelector(".lin").value.trim(), v = l.querySelector(".val").value.trim();
+      var e = l.querySelector(".cd-emp").value.trim(), n = l.querySelector(".cd-lin").value.trim(), v = l.querySelector(".cd-val").value.trim();
       return { empresa: e, linha: n, valor: parseVal(v), vazio: !e && !n && !v };
     }).filter(function (x) { return !x.vazio; });
   }
